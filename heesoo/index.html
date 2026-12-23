@@ -233,7 +233,7 @@ h1,h2,button,.bub,.win,.bb,.top,.wish p{font-family:Jua,Round,sans-serif}
 #head{left:12%;top:2%;width:66%;height:38%}
 .last{margin-top:130px}
 @media(max-width:560px){.last{width:100vw;margin-top:100px}}
-.tune{margin-bottom:20px}
+.tune{margin-bottom:64px}
 </style>
 </head>
 <body>
@@ -293,6 +293,25 @@ addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const 
   <p>그리고 2027에는 너가 하는 모든 게 더 잘되고, 힘든 일이 있어도 함께 잘 극복해나가보자. 올 한 해 정말 수고 많았어. 조만간 보자!!</p>
 </div>
 <div class="tune"><div id="yt"></div></div>
+<svg class="deco" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#35161a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 28h44v30H10z" fill="#d2313c"/><path d="M6 18h52v11H6z" fill="#e5484f"/><path d="M27 18h10v40H27z" fill="#fff1c9"/><path d="M32 18C22 18 14 13 18 7s13 2 14 11c1-9 10-17 14-11s-4 11-14 11z" fill="#f3bf4a"/></g></svg><div class="gap"></div><div class="ph"><img src="photos/01.jpg" width="1170" height="1154" alt="교실 거울 앞에서 브이를 한 세 친구" loading="lazy"></div>
+<div class="ph"><img src="photos/02.jpg" width="1170" height="1514" alt="벽 앞에서 브이를 한 네 친구" loading="lazy"></div>
+<div class="ph"><img src="photos/03.jpg" width="1170" height="1137" alt="계단에서 포즈를 취한 폴라로이드" loading="lazy"></div>
+<div class="ph"><img src="photos/04.jpg" width="1170" height="1135" alt="반사경에 비친 세 친구" loading="lazy"></div>
+<div class="ph"><img src="photos/05.jpg" width="1170" height="1166" alt="벚꽃나무 아래 교복을 입은 세 친구" loading="lazy"></div>
+<div class="ph two"><img src="photos/06.jpg" width="1169" height="1521" alt="졸업식 날 고개를 숙인 두 사람" loading="lazy"><img src="photos/07.jpg" width="1170" height="1552" alt="졸업식 날 머리를 날리는 두 사람" loading="lazy"></div>
+<div class="ph"><img src="photos/08.jpg" width="1169" height="1510" alt="졸업식 날 햇살 아래 두 사람" loading="lazy"></div>
+<div class="ph"><img src="photos/09.jpg" width="1169" height="1143" alt="교복을 입고 찍은 세 친구의 셀카" loading="lazy"></div>
+<div class="ph"><img src="photos/10.jpg" width="1170" height="1506" alt="카페에서 찍은 셀카" loading="lazy"></div>
+<div class="ph"><img src="photos/11.jpg" width="1169" height="1108" alt="분홍 벽 앞에 든 폴라로이드 여섯 장" loading="lazy"></div>
+<div class="ph"><img src="photos/12.jpg" width="1169" height="1095" alt="분홍 벽 앞에 든 폴라로이드 세 장" loading="lazy"></div>
+<div class="ph tall"><div class="clip"><video src="video/fourcut.mp4" poster="video/fourcut.jpg" width="576" height="720" muted loop playsinline preload="none" aria-label="네컷사진 영상"></video></div></div>
+<div class="ph"><img src="photos/13.jpg" width="1169" height="1509" alt="찜질방에서 먹은 간식" loading="lazy"></div>
+<div class="ph tall"><div class="clip"><video src="video/sauna.mp4" poster="video/sauna.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="찜질방 영상"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
+<div class="ph"><img src="photos/14.jpg" width="1169" height="1509" alt="탁자 위에 펼친 지폐" loading="lazy"></div>
+<div class="ph"><img src="photos/15.jpg" width="1170" height="1520" alt="즉석떡볶이를 앞에 둔 모습" loading="lazy"></div>
+<div class="ph"><img src="photos/16.jpg" width="1170" height="1458" alt="벤치 위에 줄지어 만든 눈사람" loading="lazy"></div>
+<div class="ph tall"><div class="clip"><video src="video/snow.mp4" poster="video/snow.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="눈 위에서 노는 영상"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
+<div class="ph tall"><div class="clip"><video src="video/birthday.mp4" poster="video/birthday.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="생일 축하 영상"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
 </article>
 <section class="bye-now"><i class="lights"></i>
   <h2>희수 누나<br>쓰다듬어주세요</h2>
@@ -445,7 +464,7 @@ function sound(v,s){
 }
 document.querySelectorAll('.clip').forEach(c=>{
   const v=c.firstElementChild,play=()=>{const q=v.play();if(q)q.catch(e=>{if(e.name==='NotAllowedError')v.controls=true})};
-  c.querySelector('.snd').onclick=()=>{sound(v,v.muted);play()};
+  const b=c.querySelector('.snd');if(b)b.onclick=()=>{sound(v,v.muted);play()};
   if(calm||!('IntersectionObserver' in window)){v.controls=true;return}
   new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)play();else{v.pause();sound(v,false)}},{threshold:.35}).observe(c);
 });
