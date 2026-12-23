@@ -182,7 +182,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @keyframes blink{0%,25%{opacity:0}75%,100%{opacity:1}}
 .gap{height:56px}
 .wish{margin-top:24px}
-.wish p{padding:0 6px;font-size:clamp(27px,7.4vw,38px);font-weight:700;line-height:1.5}
+.wish p{padding:0 6px;font-size:clamp(22px,6.4vw,38px);font-weight:700;line-height:1.5}
 
 .tune{width:272px;height:200px;margin:56px auto 64px;border-radius:14px;overflow:hidden;background:#0f3329}
 .tune iframe,.tune>div{display:block;width:100%;height:100%;border:0}
@@ -197,8 +197,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .snd{position:absolute;right:10px;bottom:10px;padding:8px 14px;border-radius:99px;background:rgba(30,22,20,.72);color:#fff;font-size:17px;font-weight:700}
 .say.end p{text-wrap:balance}
 #head{left:17%;top:4%;width:64%;height:38%}
-.duo{padding-bottom:110px}
-.merry{padding-bottom:40px}
+.duo{padding-bottom:0}
+.merry{padding-bottom:0}
+.last{position:relative;width:min(100vw,500px);margin:110px auto 0}
+@media(max-width:560px){.last{width:90vw;margin-left:0}}
+.last .hat{left:48%;top:-13%;width:66%;rotate:20deg}
+.last .cr{width:96%}.last .cr.l{right:80%}.last .cr.r{left:80%}
+.floor{z-index:2}
 .floor{position:absolute;left:0;right:0;bottom:-1px;height:80px}.floor svg{display:block;width:100%;height:100%}
 </style>
 </head>
@@ -293,6 +298,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
   <svg class="hill" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C50 2 90 6 140 20s90 10 140-6 90-6 120 8v24H0z" fill="#fff"/></svg>
   <h2>민희 누나<br>메리크리스마스</h2>
   <div class="duo"><img class="ph" src="photos/xmas1.jpg" width="620" height="775" alt="빨간 털모자를 잡고 있는 모습" loading="lazy"><img class="ph" src="photos/xmas2.jpg" width="400" height="500" alt="모자 방울을 볼에 대고 있는 모습" loading="lazy"></div>
+  <div class="last"><i class="cr l"></i><div class="pic"><img src="photos/heart.webp" width="800" height="1000" alt="하트가 그려진 후드를 입고 하트를 가리키는 모습" loading="lazy"><svg class="hat" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#35161a" stroke-width="4" stroke-linejoin="round"><path d="M34 112C44 46 100 2 166 8c66 6 116 38 128 84l-22 8c-8-18-20-30-34-36 14 16 20 30 22 48z" fill="#d2313c"/><path d="M238 64c-14-12-32-18-52-18" fill="none" stroke-linecap="round"/><path d="M26 98c40-16 206-18 248 0 14 8 14 32 0 38-46 14-202 14-248 0-14-8-14-30 0-38z" fill="#fff"/><circle cx="286" cy="100" r="21" fill="#fff"/></g></svg></div><i class="cr r"></i></div>
   <div class="floor"><svg viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C50 2 90 6 140 20s90 10 140-6 90-6 120 8v24H0z" fill="#fff"/></svg></div>
 </section>
 </div>
