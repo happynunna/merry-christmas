@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>민희야, 메리크리스마스</title>
 <link rel="preload" as="image" href="photos/gift.webp">
-<link rel="preload" as="image" href="photos/ready.webp">
+<link rel="preload" as="image" href="photos/ready.webp?v=2">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://happynunna.github.io/merry-christmas/minhee/">
 <meta property="og:title" content="민희야, 메리크리스마스">
@@ -17,11 +17,12 @@
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:Gaegu;src:url(fonts/gaegu.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Gaegu;src:url(fonts/gaegu-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Round;src:url(fonts/round-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Round;src:url(fonts/round-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Jua;src:url(fonts/jua.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--bg:#f8fafb;--ink:#3b3431;--soft:#857870;--line:#ece4dc;--accent:#c22b37}
 *{box-sizing:border-box;margin:0}
-body{font-family:Gaegu,"Apple SD Gothic Neo",serif;color:var(--ink);background:var(--bg);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+body{font-family:Round,"Apple SD Gothic Neo",serif;color:var(--ink);background:var(--bg);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 img,video{display:block;width:100%;height:auto}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -207,6 +208,24 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .last .hat{left:48%;top:-13%;width:66%;rotate:20deg}
 .floor{z-index:2}
 .floor{position:absolute;left:0;right:0;bottom:-1px;height:80px}.floor svg{display:block;width:100%;height:100%}
+/* 글씨: 제목·버튼은 주아체, 편지와 멘트는 나눔스퀘어라운드 */
+h1,h2,button,.bub,.win,.bb,.top,.wish p{font-family:Jua,Round,sans-serif}
+#gate h1{font-size:clamp(36px,min(11vw,6.4vh),58px);line-height:1.15;letter-spacing:-.01em}
+.ready h2{font-size:clamp(42px,min(12.5vw,7.4vh),66px);line-height:1.15;letter-spacing:-.01em}
+.bye-now h2,.merry h2{font-size:clamp(36px,10.6vw,58px);line-height:1.15;letter-spacing:-.01em}
+.head h1{font-size:clamp(31px,8.6vw,44px);letter-spacing:-.01em}
+.head p{font-size:15px}.top{font-size:17px}
+.bub{font-size:clamp(18px,5vw,22px);line-height:1.4}
+#gate .go{font-size:22px}
+.bar{font-size:16px}.win p{font-size:21px}.pick button{font-size:20px}
+#music,.snd{font-size:15px}
+.say{font-size:clamp(17px,4.5vw,19px);line-height:1.95;letter-spacing:-.01em;word-spacing:0;color:#2a2422;-webkit-text-stroke:0}
+.ph p{font-size:clamp(16.5px,4.4vw,18.5px);line-height:1.75;letter-spacing:-.01em;word-spacing:0;font-weight:700;color:#2a2422;-webkit-text-stroke:0}
+.wish p{font-size:clamp(20px,5.7vw,32px);font-weight:400;line-height:1.5}
+.say p{max-width:27em}
+/* 앞의 두 화면은 눈밭 없이, 사진에서 잘린 옆면은 자연스럽게 흐려지게 */
+#gate .cr{display:none}
+#gate .pic img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
 </style>
 </head>
 <body>
@@ -234,7 +253,7 @@ addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const 
     </div>
   </div>
   <div class="ready"><h2 id="rq" tabindex="-1" style="outline:0">준비됐어요?</h2>
-    <div class="give"><i class="cr l"></i><div class="pic"><img src="photos/ready.webp" width="800" height="1000" alt="산타 모자를 쓰고 양손으로 포즈를 취한 모습"></div><i class="cr r"></i></div>
+    <div class="give"><i class="cr l"></i><div class="pic"><img src="photos/ready.webp?v=2" width="1600" height="2000" alt="산타 모자를 쓰고 양손으로 포즈를 취한 모습"></div><i class="cr r"></i></div>
     <button class="go" id="yes">준비됐어요!</button></div>
 </section>
 
@@ -268,8 +287,8 @@ addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const 
 </div>
 <div class="ph"><img src="photos/21.jpg" width="1169" height="1527" alt="손을 흔드는 두 사람" loading="lazy"></div>
 <div class="tune"><div id="yt"></div></div><svg class="deco" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#35161a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M28 50h8v10h-8z" fill="#9a6238"/><path d="M32 8L46 26h-6l12 14h-7l9 11H10l9-11h-7l12-14h-6z" fill="#2c7d57"/><path d="M32 2l2 4 4 .6-3 3 .7 4.300L32 12l-3.700 1.900.7-4.300-3-3 4-.6z" fill="#f3bf4a"/><circle cx="27" cy="33" r="2.500" fill="#e5383f"/><circle cx="38" cy="43" r="2.500" fill="#f3bf4a"/></g></svg><div class="gap"></div><div class="ph"><img src="photos/05.jpg" width="1200" height="1200" alt="교복을 입고 찍은 셀카" loading="lazy"></div>
-<div class="ph"><img src="photos/06.jpg" width="1200" height="1373" alt="중학교 교실" loading="lazy"><p>아니 동마중 기억나니...<br>ㄹㅈㄷ 추억이셔</p></div>
-<div class="ph tall"><div class="clip"><video src="video/bangbang.mp4" poster="video/bangbang.jpg" width="406" height="720" muted loop playsinline preload="none" aria-label="방에서 춤추는 영상"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><p>민희야 이게 그 ㄹㅈㄷ 전설의 너의 뱅뱅 사건이다<br>이게 구글 포토에 있길래 쳐 웃으면서 가져옴</p></div>
+<div class="ph"><img src="photos/06.jpg" width="1200" height="1373" alt="중학교 교실" loading="lazy"><p>아니 동마중 기억나니...<br>추억이셔</p></div>
+<div class="ph tall"><div class="clip"><video src="video/bangbang.mp4" poster="video/bangbang.jpg" width="406" height="720" muted loop playsinline preload="none" aria-label="방에서 춤추는 영상"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><p>민희야 이게 그 전설의 너의 뱅뱅 사건이다<br>이게 구글 포토에 있길래 쳐 웃으면서 가져옴</p></div>
 <div class="ph tall"><div class="clip"><video src="video/walk.mp4" poster="video/walk.jpg" width="406" height="720" muted loop playsinline preload="none" aria-label="라우니 산책 영상"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><p>야...라우니가 이렇게 어렸어..<br>어렸다고</p></div>
 <div class="ph"><div class="clip"><video src="video/sleepy.mp4" poster="video/sleepy.jpg" width="640" height="360" muted loop playsinline preload="none" aria-label="졸고 있는 라우니"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
 <div class="ph"><div class="clip"><video src="video/pajama.mp4" poster="video/pajama.jpg" width="640" height="360" muted loop playsinline preload="none" aria-label="수면바지 위의 라우니"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><p>야.. 라우니 애기야...</p></div>
@@ -293,7 +312,7 @@ addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const 
 </article>
 <section class="bye-now"><i class="lights"></i>
   <h2>민희 누나<br>쓰다듬어주세요</h2>
-  <div class="hold"><i class="cr l"></i><div id="pet-me"><img src="photos/last.webp" width="800" height="1000" alt="산타 모자 끈을 잡고 웃는 모습" draggable="false">
+  <div class="hold"><i class="cr l"></i><div id="pet-me"><img src="photos/last.webp?v=2" width="1600" height="2000" alt="산타 모자 끈을 잡고 웃는 모습" draggable="false">
     <button id="head" aria-label="머리 쓰다듬기"></button>
     <svg id="hand" viewBox="0 0 120 120" aria-hidden="true"><g fill="#ffe2cf" stroke="#35161a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M92 6c10 18 14 34 9 50-3 11-8 18-15 24l-3 21c-1 10-15 10-16 0l-1-9-3 14c-2 10-16 9-16-1l1-14-7 12c-5 9-18 3-15-7l6-18-9 9c-7 7-17-2-12-10l24-39-12 2c-10 1-13-12-4-15l26-9 14-22z"/><path d="M34 76l7-13M47 90l5-20M66 91l1-19" fill="none"/></g></svg>
   </div><i class="cr r"></i></div>
@@ -302,7 +321,7 @@ addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const 
   <svg class="hill" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C50 2 90 6 140 20s90 10 140-6 90-6 120 8v24H0z" fill="#fff"/></svg>
   <h2>민희 누나<br>메리크리스마스</h2>
   <div class="duo"><img class="ph" src="photos/xmas1.jpg" width="620" height="775" alt="빨간 털모자를 잡고 있는 모습" loading="lazy"><img class="ph" src="photos/xmas2.jpg" width="400" height="500" alt="모자 방울을 볼에 대고 있는 모습" loading="lazy"></div>
-  <div class="last"><i class="cr l"></i><div class="pic"><img src="photos/heart.webp" width="800" height="1000" alt="하트가 그려진 후드를 입고 하트를 가리키는 모습" loading="lazy"><svg class="hat" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#35161a" stroke-width="4" stroke-linejoin="round"><path d="M34 112C44 46 100 2 166 8c66 6 116 38 128 84l-22 8c-8-18-20-30-34-36 14 16 20 30 22 48z" fill="#d2313c"/><path d="M238 64c-14-12-32-18-52-18" fill="none" stroke-linecap="round"/><path d="M26 98c40-16 206-18 248 0 14 8 14 32 0 38-46 14-202 14-248 0-14-8-14-30 0-38z" fill="#fff"/><circle cx="286" cy="100" r="21" fill="#fff"/></g></svg></div><i class="cr r"></i></div>
+  <div class="last"><i class="cr l"></i><div class="pic"><img src="photos/heart.webp?v=2" width="1600" height="2000" alt="하트가 그려진 후드를 입고 하트를 가리키는 모습" loading="lazy"><svg class="hat" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#35161a" stroke-width="4" stroke-linejoin="round"><path d="M34 112C44 46 100 2 166 8c66 6 116 38 128 84l-22 8c-8-18-20-30-34-36 14 16 20 30 22 48z" fill="#d2313c"/><path d="M238 64c-14-12-32-18-52-18" fill="none" stroke-linecap="round"/><path d="M26 98c40-16 206-18 248 0 14 8 14 32 0 38-46 14-202 14-248 0-14-8-14-30 0-38z" fill="#fff"/><circle cx="286" cy="100" r="21" fill="#fff"/></g></svg></div><i class="cr r"></i></div>
 </section>
 </div>
 
