@@ -174,11 +174,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .post{padding-bottom:20px}
 .say{padding:44px 24px}
 .say p{max-width:22em;text-wrap:pretty}
+/* 전구 네 색이 번갈아 반짝 */
+.lights{position:relative}
+.lights::before,.lights::after{content:"";position:absolute;inset:0;height:54px;background-position:50% 0;background-repeat:repeat-x;animation:blink 1.3s ease-in-out infinite alternate}
+.lights::after{filter:drop-shadow(0 0 5px #fff3c4) drop-shadow(0 0 11px #ffc95e)}
+.lights::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='184' height='54'%3E%3Cg transform='translate(70 23) rotate(2)'%3E%3Cpath d='M0 5c8 3 8 13 0 21-8-8-8-18 0-21z' fill='%23ffe98a'/%3E%3C/g%3E%3Cg transform='translate(160 10) rotate(-9)'%3E%3Cpath d='M0 5c8 3 8 13 0 21-8-8-8-18 0-21z' fill='%23fffdf0'/%3E%3C/g%3E%3C/svg%3E");filter:drop-shadow(0 0 5px #fff3c4) drop-shadow(0 0 11px #ffc95e);animation-delay:-1.3s}
+@keyframes blink{0%,25%{opacity:0}75%,100%{opacity:1}}
 .gap{height:56px}
 
 .tune{width:272px;height:200px;margin:56px auto 64px;border-radius:14px;overflow:hidden;background:#0f3329}
 .tune iframe,.tune>div{display:block;width:100%;height:100%;border:0}
-.js.locked #music{display:block}
 .js.locked #blog{display:block;visibility:hidden;height:0;overflow:hidden}
 .e2{z-index:2}
 .env:not(.open) .e2{opacity:0}
