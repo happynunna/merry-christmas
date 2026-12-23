@@ -175,6 +175,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .say{padding:44px 24px}
 .say p{max-width:22em;text-wrap:pretty}
 .gap{height:56px}
+.head{padding-bottom:22px}
+.tune{width:272px;height:200px;margin:0 auto 40px;border-radius:14px;overflow:hidden;background:#0f3329}
+.tune iframe,.tune>div{display:block;width:100%;height:100%;border:0}
+.js.locked #blog{display:block;visibility:hidden;height:0;overflow:hidden}
+.e2{z-index:2}
+.env.open .e2{transform:translateY(-97%);transition:transform .95s .45s cubic-bezier(.3,1.2,.5,1)}
+#sheet{position:fixed!important;inset:0;z-index:9;background:#fffaf0;display:none}
+#sheet.grow{display:block;transition:clip-path .75s cubic-bezier(.65,0,.25,1),background .75s}
 .clip{position:relative;overflow:hidden;border-radius:3px}
 .tall .clip{width:min(100%,400px);margin:0 auto}
 .snd{position:absolute;right:10px;bottom:10px;padding:8px 14px;border-radius:99px;background:rgba(30,22,20,.72);color:#fff;font-size:17px;font-weight:700}
@@ -189,7 +197,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 <script>document.documentElement.classList.add('js','locked')</script>
 
 <canvas id="snow" aria-hidden="true"></canvas>
-<section id="gate" aria-label="크리스마스 선물"><i class="lights top-l"></i>
+<section id="gate" aria-label="크리스마스 선물"><div id="sheet"></div><i class="lights top-l"></i>
   <h1>민희야<br>메리크리스마스</h1>
   <p class="bub">누나 크리스마스 선물 있는데<br>열어볼래요?</p>
   <div class="give"><i class="cr l"></i><div class="pic"><img src="photos/gift.webp" width="999" height="1249" alt="크리스마스 스웨터를 입고 오너먼트를 들고 있는 모습"><svg class="hat" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#35161a" stroke-width="4" stroke-linejoin="round"><path d="M34 112C44 46 100 2 166 8c66 6 116 38 128 84l-22 8c-8-18-20-30-34-36 14 16 20 30 22 48z" fill="#d2313c"/><path d="M238 64c-14-12-32-18-52-18" fill="none" stroke-linecap="round"/><path d="M26 98c40-16 206-18 248 0 14 8 14 32 0 38-46 14-202 14-248 0-14-8-14-30 0-38z" fill="#fff"/><circle cx="286" cy="100" r="21" fill="#fff"/></g></svg></div><i class="cr r"></i></div>
@@ -217,10 +225,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 <header class="top">MINHEE.LOG</header><i class="lights"></i>
 <article class="post">
 <div class="head"><h1 id="title" tabindex="-1" style="outline:0">민희야, 메리크리스마스</h1><p>나현 · 2026. 12. 25.</p></div>
-<div class="ph"><img src="photos/01.jpg" width="960" height="1280" alt="체육복을 입고 찍은 두 사람의 셀카"></div>
+<div class="tune"><div id="yt"></div></div>
+<div class="ph"><img src="photos/19.jpg" width="1169" height="1519" alt="장미 옆 반사경에 비친 두 사람"></div>
+<div class="ph"><img src="photos/20.jpg" width="1169" height="1503" alt="벽돌 담에 비친 두 사람의 그림자"></div>
 <div class="say">
   <p>민희야 메리크리스마스다~</p>
   <p>나는 너에게 받은 게 참 많은데 그에 비해 내가 해준 게 없어서 이렇게라도 전한다 ㅎㅎ</p>
+</div>
+<div class="ph"><img src="photos/01.jpg" width="960" height="1280" alt="체육복을 입고 찍은 두 사람의 셀카" loading="lazy"></div>
+<div class="say">
   <p>사실 이걸 만들려고 구글 포토까지 다운로드해서 우리의 초등학교 시절부터 내가 재수학원에 들어가고, 그리고 대학에 진학하고 현재에 이르기까지의 사진들을 봤는데, 보니까 너는 항상 내가 힘들 때마다 곁에 있어줬던 것 같아.</p>
 </div>
 <div class="ph two"><img src="photos/02.jpg" width="545" height="1280" style="object-position:50% 100%" alt="학교 앞에서 브이를 하는 모습" loading="lazy"><img src="photos/03.jpg" width="1080" height="1440" alt="운동장에 서 있는 모습" loading="lazy"></div>
@@ -252,7 +265,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 <div class="ph"><img src="photos/15.jpg" width="1170" height="1524" alt="마스크를 쓰고 꽃받침한 모습" loading="lazy"></div>
 <div class="ph"><img src="photos/16.jpg" width="1170" height="1137" alt="강아지 사진 스티커 달력" loading="lazy"><p>키야 나 재수학원 들어가기 전에<br>다이소에서 뽑은 스티커 달력임..<br>저때 사실 저거 보면서 재수 생활 버팀</p></div>
 <div class="ph"><img src="photos/17.jpg" width="1169" height="1147" alt="마스크를 쓴 두 사람의 셀카" loading="lazy"><img src="photos/18.jpg" width="1170" height="1544" alt="밤거리에서 손하트를 한 두 사람" loading="lazy"><p>나 ㄹㅇ 재종 다닐때 휴가 나오면<br>너부터 본듯 ,, ㅜㅜ</p></div>
-<div class="ph two"><img src="photos/19.jpg" width="1169" height="1519" alt="장미 옆 반사경에 비친 두 사람" loading="lazy"><img src="photos/20.jpg" width="1169" height="1503" alt="벽돌 담에 비친 두 사람의 그림자" loading="lazy"></div>
 <div class="ph"><img src="photos/21.jpg" width="1169" height="1527" alt="손을 흔드는 두 사람" loading="lazy"></div>
 <div class="ph"><img src="photos/22.jpg" width="1170" height="1539" alt="금색 오너먼트에 비친 두 사람" loading="lazy"><p>우리 크리스마스 같이 보낸...<br>2년전....</p></div>
 <div class="ph"><img src="photos/23.jpg" width="1169" height="837" alt="육회와 빈대떡 앞에서 웃는 모습" loading="lazy"><img src="photos/24.jpg" width="1169" height="1517" alt="육회와 빈대떡 앞에서" loading="lazy"><p>기억남??<br>우리 광장시장 또 가야하는데...</p></div>
@@ -285,9 +297,27 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 캐럴
 const song=new Audio('audio/carol.mp3');song.loop=true;song.preload='auto';song.volume=1;let on=false;
 function label(v){on=v;$('music').textContent=v?'노래 끄기':'노래 켜기';$('music').setAttribute('aria-pressed',v)}
+// 편지 노래는 유튜브 공식 음원으로 재생, 막히면 캐럴로 대신함
+const TUNES=['IHIt9S2DWcQ','RdUV9Ms5GM4'];let yt=null,ytOK=false,tune=0,chk,fresh=true,rise;
+// 9초부터 시작해서 6초 동안 서서히 커짐
+function swell(){let v=0;yt.setVolume(0);clearInterval(rise);rise=setInterval(()=>{v+=2;yt.setVolume(Math.min(85,v));if(v>=85)clearInterval(rise)},140)}
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:TUNES[0],playerVars:{playsinline:1,rel:0,start:9},events:{
+  onReady:()=>{ytOK=true},
+  onError:()=>{if(++tune<TUNES.length){const o={videoId:TUNES[tune],startSeconds:9};on?yt.loadVideoById(o):yt.cueVideoById(o)}else{ytOK=false;if(on)carol()}},
+  onStateChange:e=>{
+    if(e.data===1){clearTimeout(chk);song.pause();if(fresh){fresh=false;swell()}document.querySelectorAll('.clip video').forEach(o=>{if(!o.muted){was=false;sound(o,false)}});label(true)}
+    else if(e.data===2&&song.paused)label(false);
+    else if(e.data===0&&on){yt.seekTo(9,true);yt.playVideo()}
+  }}})};
+{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t)}
+function carol(){song.muted=false;const q=song.play();if(q)q.catch(()=>label(false))}
 function music(v){
-  label(v);
-  if(v){const q=song.play();if(q)q.catch(()=>label(false))}else song.pause();
+  label(v);clearTimeout(chk);
+  if(!v){song.pause();if(ytOK)yt.pauseVideo();return}
+  if(!ytOK)return carol();
+  // 휴대폰에서 유튜브 자동재생이 막힐 때를 대비해 캐럴을 무음으로 준비해 둠
+  song.muted=true;song.play().catch(()=>{});yt.unMute();if(fresh)yt.setVolume(0);yt.playVideo();
+  chk=setTimeout(()=>{if(on&&yt.getPlayerState()!==1)carol()},4000);
 }
 $('music').onclick=()=>music(!on);
 
@@ -309,10 +339,17 @@ $('yes').onclick=()=>{
   music(true);$('gate').classList.remove('asking');$('gate').classList.add('opening');flurry();
   if(navigator.vibrate)navigator.vibrate(30);
   setTimeout(()=>$('env').classList.add('open'),calm?0:750);
+  // 편지지가 다 나오면 화면 가득 펼쳐짐
+  setTimeout(()=>{
+    if(calm)return;
+    const b=document.querySelector('.e2').getBoundingClientRect(),s=$('sheet');
+    s.style.clipPath=`inset(${Math.max(0,b.top)}px ${innerWidth-b.right}px ${innerHeight-b.bottom}px ${b.left}px round 10px)`;s.classList.add('grow');void s.offsetWidth;
+    s.style.clipPath='inset(0px 0px 0px 0px round 0px)';s.style.background='#f8fafb';
+  },2350);
   setTimeout(()=>{
     root.classList.remove('locked');scrollTo(0,0);start();
     $('gate').classList.add('bye');$('title').focus({preventScroll:true});setTimeout(()=>$('gate').remove(),1100);
-  },calm?0:2300);
+  },calm?0:3150);
 };
 // 봉투를 눌러도 바로 열리지 않고 알림창에서 고르게 함
 $('env').onclick=()=>{if(asked)return;const w=$('ask');w.classList.add('sure');w.classList.remove('no');void w.offsetWidth;w.classList.add('no')};
