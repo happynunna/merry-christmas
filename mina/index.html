@@ -251,7 +251,7 @@ h1,h2,button,.bub,.win,.bb,.top,.wish p{font-family:Jua,Round,sans-serif}
 @media(max-width:560px){.last{width:82vw;margin:48px auto 0}}
 .full img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .ph.wish{padding-top:64px}.ph.wish p{max-width:27em;margin:0 auto;letter-spacing:-.01em;color:#2a2422;text-wrap:balance;font-family:Round,"Apple SD Gothic Neo",sans-serif;font-size:clamp(17px,4.5vw,19px);font-weight:400;line-height:1.95}.ph.wish span{font-size:1em;color:inherit}
-.sep{padding:56px 0 48px}.sep .deco{margin:0 auto}
+.sep{padding:56px 0 48px}.sep .deco{margin:0 auto}.clip video{display:block;width:100%;height:auto}.full .clip{min-width:0}.full .snd{right:7px;bottom:7px;padding:6px 11px;font-size:13px}
 </style>
 </head>
 <body>
@@ -309,21 +309,30 @@ addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const 
 <div class="ph"><img src="photos/17.jpg" width="1169" height="841" alt="나란히 누워 있는 두 사람" loading="lazy"></div>
 <div class="sep"><svg class="deco" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#35161a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M32 2v8" fill="none"/><path d="M27 10h10v7H27z" fill="#f3bf4a"/><circle cx="32" cy="38" r="21" fill="#2c7d57"/><path d="M12 32c8 6 12-4 20 1s12 4 20-1" fill="none" stroke="#fff1c9" stroke-width="4"/><path d="M13 44c8 5 12-4 19 1s12 4 19-1" fill="none" stroke="#e5383f" stroke-width="4"/></g></svg></div>
 <div class="ph two full" style="grid-template-columns:0.637fr 0.767fr"><img src="photos/21.jpg" width="1170" height="1837" alt="셋이 찍은 네컷 사진" loading="lazy"><img src="photos/19.jpg" width="1169" height="1524" alt="네컷 사진을 들고 찍은 거울 셀카" loading="lazy"></div>
+<div class="ph"><div class="clip"><video src="video/v3.mp4" poster="video/v3.jpg" width="960" height="640" muted loop playsinline preload="none" aria-label="네컷 사진을 찍는 세 사람"></video></div></div>
 <div class="ph"><img src="photos/20.jpg" width="1169" height="1339" alt="흑백 네컷 사진" loading="lazy"></div>
 <div class="ph two full" style="grid-template-columns:0.774fr 0.771fr"><img src="photos/22.jpg" width="1169" height="1511" alt="벚꽃을 올려다보는 모습" loading="lazy"><img src="photos/07.jpg" width="1169" height="1517" alt="초록 모자를 쓰고 카메라를 보는 모습" loading="lazy"></div>
+<div class="ph"><div class="clip"><video src="video/v2.mp4" poster="video/v2.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="식당에서 밥 먹는 두 사람"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
 <div class="ph"><img src="photos/24.jpg" width="1169" height="1441" alt="가방을 들고 찍은 거울 셀카" loading="lazy"></div>
 <div class="ph"><img src="photos/08.jpg" width="1169" height="840" alt="콘서트장에서 찍은 셀카" loading="lazy"></div>
+<div class="ph"><div class="clip"><video src="video/v7.mp4" poster="video/v7.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="콘서트 무대"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
+<div class="ph tall"><div class="clip"><video src="video/v6.mp4" poster="video/v6.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="콘서트 불꽃놀이"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
 <div class="ph"><img src="photos/11.jpg" width="1169" height="850" alt="꽃다발을 든 두 사람" loading="lazy"></div>
+<div class="ph two full" style="grid-template-columns:0.562fr 0.562fr"><div class="clip"><video src="video/v5.mp4" poster="video/v5.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="지하철역에서 찍은 셀카"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><div class="clip"><video src="video/v4.mp4" poster="video/v4.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="숙소 거울 앞의 세 사람"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
 <div class="ph"><img src="photos/09.jpg" width="1169" height="848" alt="기둥 앞에서 찍은 세 사람" loading="lazy"></div>
 <div class="sep"><svg class="deco" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#35161a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M28 50h8v10h-8z" fill="#9a6238"/><path d="M32 8L46 26h-6l12 14h-7l9 11H10l9-11h-7l12-14h-6z" fill="#2c7d57"/><path d="M32 2l2 4 4 .6-3 3 .7 4.300L32 12l-3.700 1.900.7-4.300-3-3 4-.6z" fill="#f3bf4a"/><circle cx="27" cy="33" r="2.500" fill="#e5383f"/><circle cx="38" cy="43" r="2.500" fill="#f3bf4a"/></g></svg></div>
-<div class="ph"><img src="photos/30.jpg" width="1169" height="1516" alt="에펠탑 앞에서 찍은 두 사람" loading="lazy"></div>
+<div class="ph two full" style="grid-template-columns:0.562fr 0.781fr"><div class="clip"><video src="video/v11.mp4" poster="video/v11.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="뮌헨 크리스마스 마켓과 트리"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><img src="photos/06.jpg" width="1169" height="1497" alt="크리스마스 마켓에서 부딪힌 컵 두 잔" loading="lazy"></div>
+<div class="ph two full" style="grid-template-columns:0.562fr 0.775fr"><div class="clip"><video src="video/v9.mp4" poster="video/v9.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="눈밭에서 노는 두 사람"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><img src="photos/05.jpg" width="1170" height="1509" alt="저녁 기차 안" loading="lazy"></div>
+<div class="ph two full" style="grid-template-columns:0.795fr 0.799fr"><img src="photos/02.jpg" width="1169" height="1471" alt="기차 창밖을 보는 모습" loading="lazy"><img src="photos/01.jpg" width="1169" height="1463" alt="기차 안에 가득한 여행 가방" loading="lazy"></div>
+<div class="ph two full" style="grid-template-columns:0.562fr 0.562fr"><div class="clip"><video src="video/v12.mp4" poster="video/v12.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="프라하 크리스마스 트리"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><div class="clip"><video src="video/v1.mp4" poster="video/v1.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="밤의 화약탑 앞에 선 두 사람"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
+<div class="ph two full" style="grid-template-columns:0.562fr 0.626fr"><div class="clip"><video src="video/v13.mp4" poster="video/v13.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="밤 골목에서 손 흔드는 두 사람"></video><button class="snd" aria-pressed="false">소리 켜기</button></div><img src="photos/03.jpg" width="1169" height="1866" alt="밤의 유럽 골목에서 찍은 두 사람" loading="lazy"></div>
+<div class="ph two full" style="grid-template-columns:0.605fr 0.562fr"><img src="photos/25.jpg" width="1169" height="1932" alt="욕실 거울 앞에서 찍은 두 사람" loading="lazy"><div class="clip"><video src="video/v10.mp4" poster="video/v10.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="숙소 침대 위에서 노는 두 사람"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
+<div class="ph two full" style="grid-template-columns:0.808fr 0.771fr"><img src="photos/23.jpg" width="1169" height="1447" alt="거울 앞에서 찍은 두 사람" loading="lazy"><img src="photos/04.jpg" width="1169" height="1516" alt="엘리베이터에서 찍은 거울 셀카" loading="lazy"></div>
+<div class="ph two full" style="grid-template-columns:1.315fr 1.298fr"><img src="photos/27.jpg" width="1065" height="810" alt="기차에서 브이한 두 사람" loading="lazy"><img src="photos/26.jpg" width="1045" height="805" alt="기차 좌석에 나란히 앉은 두 사람" loading="lazy"></div>
 <div class="ph"><img src="photos/29.jpg" width="1169" height="629" alt="눈사람을 들고 설산 앞에서 찍은 두 사람" loading="lazy"></div>
 <div class="ph"><img src="photos/28.jpg" width="1170" height="1487" alt="스위스 설산 앞에서 찍은 두 사람" loading="lazy"></div>
-<div class="ph two full" style="grid-template-columns:1.315fr 1.298fr"><img src="photos/27.jpg" width="1065" height="810" alt="기차에서 브이한 두 사람" loading="lazy"><img src="photos/26.jpg" width="1045" height="805" alt="기차 좌석에 나란히 앉은 두 사람" loading="lazy"></div>
-<div class="ph two full" style="grid-template-columns:0.605fr 0.626fr"><img src="photos/25.jpg" width="1169" height="1932" alt="욕실 거울 앞에서 찍은 두 사람" loading="lazy"><img src="photos/03.jpg" width="1169" height="1866" alt="밤의 유럽 골목에서 찍은 두 사람" loading="lazy"></div>
-<div class="ph two full" style="grid-template-columns:0.808fr 0.771fr"><img src="photos/23.jpg" width="1169" height="1447" alt="거울 앞에서 찍은 두 사람" loading="lazy"><img src="photos/04.jpg" width="1169" height="1516" alt="엘리베이터에서 찍은 거울 셀카" loading="lazy"></div>
-<div class="ph two full" style="grid-template-columns:0.795fr 0.799fr"><img src="photos/02.jpg" width="1169" height="1471" alt="기차 창밖을 보는 모습" loading="lazy"><img src="photos/01.jpg" width="1169" height="1463" alt="기차 안에 가득한 여행 가방" loading="lazy"></div>
-<div class="ph two full" style="grid-template-columns:0.775fr 0.781fr"><img src="photos/05.jpg" width="1170" height="1509" alt="저녁 기차 안" loading="lazy"><img src="photos/06.jpg" width="1169" height="1497" alt="크리스마스 마켓에서 부딪힌 컵 두 잔" loading="lazy"></div>
+<div class="ph tall"><div class="clip"><video src="video/v8.mp4" poster="video/v8.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="개선문 새해 불꽃놀이"></video><button class="snd" aria-pressed="false">소리 켜기</button></div></div>
+<div class="ph"><img src="photos/30.jpg" width="1169" height="1516" alt="에펠탑 앞에서 찍은 두 사람" loading="lazy"></div>
 <div class="ph wish"><p>민아야 메리크리스마스야!!<br>그리고 미리 새해 복 많이 받아~<span>-나현-</span></p></div>
 </article>
 <section class="bye-now"><i class="lights"></i>
@@ -479,7 +488,7 @@ document.querySelectorAll('.clip').forEach(c=>{
   const v=c.firstElementChild,play=()=>{const q=v.play();if(q)q.catch(e=>{if(e.name==='NotAllowedError')v.controls=true})};
   const b=c.querySelector('.snd');if(b)b.onclick=()=>{sound(v,v.muted);play()};
   if(calm||!('IntersectionObserver' in window)){v.controls=true;return}
-  new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)play();else{v.pause();sound(v,false)}},{threshold:.35}).observe(c);
+  new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)play();else{v.pause();sound(v,false)}},{rootMargin:'250px 0px'}).observe(c);
 });
 // 눈: 계속 내리다가 특별한 순간엔 펑펑
 const flakes=[];
