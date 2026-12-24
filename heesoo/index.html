@@ -465,12 +465,21 @@ function sound(v,s){
   v.muted=!s;const b=v.nextElementSibling;b.textContent=s?'소리 끄기':'소리 켜기';b.setAttribute('aria-pressed',s);
   if(!s&&was){was=false;music(true)}
 }
-document.querySelectorAll('.clip').forEach(c=>{
-  const v=c.firstElementChild,play=()=>{const q=v.play();if(q)q.catch(e=>{if(e.name==='NotAllowedError')v.controls=true})};
-  const b=c.querySelector('.snd');if(b)b.onclick=()=>{sound(v,v.muted);play()};
-  if(calm||!('IntersectionObserver' in window)){v.controls=true;return}
-  new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)play();else{v.pause();sound(v,false)}},{threshold:.35}).observe(c);
+// 영상: 화면에 들어오면 알아서 재생. 저전력 모드처럼 막는 휴대폰은 버튼을 누를 때 미리 풀어 둠
+const clips=[...document.querySelectorAll('.clip')].map(c=>({c,v:c.firstElementChild,see:false,stop:false}));let locked=false;
+function run(o){if(!o.see||o.stop||!o.v.paused)return;const q=o.v.play();if(q)q.catch(e=>{if(e.name==='NotAllowedError')locked=true})}
+clips.forEach(o=>{
+  const v=o.v,b=o.c.querySelector('.snd');v.muted=v.defaultMuted=true;v.controls=false;
+  if(b)b.onclick=e=>{e.stopPropagation();o.stop=false;sound(v,v.muted);v.play()};
+  v.onclick=e=>{e.stopPropagation();if(v.paused){o.stop=false;v.play()}else{o.stop=true;v.pause()}};
+  if(!('IntersectionObserver' in window)){v.controls=true;return}
+  new IntersectionObserver(e=>{o.see=e[e.length-1].isIntersecting;if(o.see)run(o);else{o.stop=false;v.pause();sound(v,false)}},{rootMargin:'250px 0px'}).observe(o.c);
 });
+function unlock(o){const q=o.v.play();if(q)q.then(()=>{if(!o.see)o.v.pause()},()=>{})}
+$('yes').addEventListener('click',()=>clips.forEach(unlock));
+document.addEventListener('click',()=>clips.forEach(run));
+document.addEventListener('touchend',()=>{if(locked)clips.forEach(run)},{passive:true});
+setInterval(()=>{if(!document.hidden)clips.forEach(run)},900);
 // 눈: 계속 내리다가 특별한 순간엔 펑펑
 const flakes=[];
 function flake(y,fast){return{x:Math.random(),y,r:1.4+Math.random()**3*4.4,v:(.045+Math.random()*.06)*(fast?1.9:1),p:Math.random()*6.3,w:.4+Math.random()*.9,a:Math.random()*6.3,once:fast}}
